@@ -1,0 +1,10 @@
+{
+  "name": "insider-pledge",
+  "version": "1.0.0",
+  "description": "A GenLayer bond on a no-sell pledge, settled from the insider's own SEC Form 4 filings",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "genlayer-js": "^2.2.0"
+  }
+}
