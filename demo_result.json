@@ -1,0 +1,1845 @@
+{
+  "contract": "0x93b926f0Ad2A13767e3ad6f2607fc2CAe5d54e57",
+  "network": "studionet",
+  "created": 1796606279,
+  "window": [
+    "2026-03-01",
+    "2027-03-31"
+  ],
+  "pledges": [
+    {
+      "label": "refused-post",
+      "args": [
+        1929125,
+        1874409,
+        0,
+        false,
+        false,
+        false
+      ],
+      "id": -1,
+      "post": {
+        "hash": "0xc48d19e5f1df23b81a6bc4f48c35feffb19bd19eeeceb074caed2e675fbc0d3e",
+        "status": "ACCEPTED",
+        "exec": "ERROR",
+        "error": null,
+        "votes": [
+          "AGREE",
+          "IDLE",
+          "AGREE",
+          "AGREE",
+          "IDLE"
+        ],
+        "message": "[EXPECTED] Ostling Danita K has no insider reports filed about it",
+        "attempts": [
+          {
+            "hash": "0xc48d19e5f1df23b81a6bc4f48c35feffb19bd19eeeceb074caed2e675fbc0d3e",
+            "status": "ACCEPTED",
+            "exec": "ERROR",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "AGREE",
+              "IDLE"
+            ],
+            "message": "[EXPECTED] Ostling Danita K has no insider reports filed about it"
+          }
+        ]
+      },
+      "claims": []
+    },
+    {
+      "label": "gemini-tax",
+      "args": [
+        2055592,
+        2112883,
+        0,
+        true,
+        false,
+        false
+      ],
+      "id": 0,
+      "post": {
+        "hash": "0xcde391631e8742f1fbd038f6934bbe4b7d5f2b4b0111e0605b693427bf557821",
+        "status": "ACCEPTED",
+        "exec": "SUCCESS",
+        "error": null,
+        "votes": [
+          "AGREE",
+          "IDLE",
+          "AGREE",
+          "IDLE",
+          "AGREE"
+        ],
+        "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":0\\\"insider\\\":\\\"Stojanovic Danijela\\\"\\\"issuer\\\":\\\"Gemini Space Station, Inc. (GEMI)\\\"}\"}",
+        "attempts": [
+          {
+            "hash": "0xcde391631e8742f1fbd038f6934bbe4b7d5f2b4b0111e0605b693427bf557821",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":0\\\"insider\\\":\\\"Stojanovic Danijela\\\"\\\"issuer\\\":\\\"Gemini Space Station, Inc. (GEMI)\\\"}\"}"
+          }
+        ]
+      },
+      "claims": [
+        {
+          "accession": "0002112883-26-000008",
+          "tx": {
+            "hash": "0xbfa148576b6808288ad1116668e7c7b379d9929a52298d4505a903bb4e569a83",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "IDLE",
+              "AGREE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"accession\\\":\\\"0002112883-26-000008\\\"\\\"allowance\\\":0\\\"broken\\\":false\\\"counted\\\":0\\\"counted_total\\\":0\\\"how\\\":\\\"llm\\\"\\\"id\\\":0\\\"paid_to_claimant\\\":0\\\"sale_lines\\\":1\\\"state\\\":\\\"active\\\"}\"}",
+            "attempts": [
+              {
+                "hash": "0xbfa148576b6808288ad1116668e7c7b379d9929a52298d4505a903bb4e569a83",
+                "status": "ACCEPTED",
+                "exec": "SUCCESS",
+                "error": null,
+                "votes": [
+                  "AGREE",
+                  "IDLE",
+                  "IDLE",
+                  "AGREE",
+                  "AGREE"
+                ],
+                "message": "{\"readable\":\"{\\\"accession\\\":\\\"0002112883-26-000008\\\"\\\"allowance\\\":0\\\"broken\\\":false\\\"counted\\\":0\\\"counted_total\\\":0\\\"how\\\":\\\"llm\\\"\\\"id\\\":0\\\"paid_to_claimant\\\":0\\\"sale_lines\\\":1\\\"state\\\":\\\"active\\\"}\"}"
+              }
+            ]
+          },
+          "after": {
+            "state": "active",
+            "amount": "1000000000000000000",
+            "counted": 0,
+            "last": {
+              "accession": "0002112883-26-000008",
+              "box": false,
+              "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+              "counted": 0,
+              "form": "4",
+              "how": "llm",
+              "lines": [
+                {
+                  "date": "2026-05-20",
+                  "held": "D",
+                  "notes": "F1,F2",
+                  "units": 117000000,
+                  "why": "tax_cover"
+                }
+              ],
+              "quotes": {
+                "F1,F2": "Represents shares of Class A common stock sold solely to cover tax withholding obligations in connection with the vesting and settlement of restricted stock units."
+              },
+              "sha256": "f32d86e9c76b218a49fa6c4c2a79052a5ebfd8c64fed622bbc40ced1a505bfc0"
+            }
+          }
+        },
+        {
+          "accession": "0002112883-26-000016",
+          "tx": {
+            "hash": "0x18d461fd211c8f5d69b1aafeb9f33c95cd999ef185c102aa46266ec2253d58a7",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "AGREE",
+              "IDLE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"accession\\\":\\\"0002112883-26-000016\\\"\\\"allowance\\\":0\\\"broken\\\":false\\\"counted\\\":0\\\"counted_total\\\":0\\\"how\\\":\\\"llm\\\"\\\"id\\\":0\\\"paid_to_claimant\\\":0\\\"sale_lines\\\":1\\\"state\\\":\\\"active\\\"}\"}",
+            "attempts": [
+              {
+                "hash": "0x18d461fd211c8f5d69b1aafeb9f33c95cd999ef185c102aa46266ec2253d58a7",
+                "status": "ACCEPTED",
+                "exec": "SUCCESS",
+                "error": null,
+                "votes": [
+                  "AGREE",
+                  "AGREE",
+                  "IDLE",
+                  "IDLE",
+                  "AGREE"
+                ],
+                "message": "{\"readable\":\"{\\\"accession\\\":\\\"0002112883-26-000016\\\"\\\"allowance\\\":0\\\"broken\\\":false\\\"counted\\\":0\\\"counted_total\\\":0\\\"how\\\":\\\"llm\\\"\\\"id\\\":0\\\"paid_to_claimant\\\":0\\\"sale_lines\\\":1\\\"state\\\":\\\"active\\\"}\"}"
+              }
+            ]
+          },
+          "after": {
+            "state": "active",
+            "amount": "1000000000000000000",
+            "counted": 0,
+            "last": {
+              "accession": "0002112883-26-000016",
+              "box": true,
+              "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+              "counted": 0,
+              "form": "4",
+              "how": "llm",
+              "lines": [
+                {
+                  "date": "2026-11-20",
+                  "held": "D",
+                  "notes": "F1,F2",
+                  "units": 102410000,
+                  "why": "tax_cover"
+                }
+              ],
+              "quotes": {
+                "F1,F2": "Represents shares of Class A common stock sold solely to cover tax withholding obligations in connection with the vesting and settlement of RSUs."
+              },
+              "sha256": "0e9c8e37a711628c926367ccc2cf05b867c40ae1b9e27b38ee2c5893143ee508"
+            }
+          }
+        }
+      ],
+      "final": {
+        "allowance": 0,
+        "amount": "1000000000000000000",
+        "broken_by": "",
+        "claims_close": 1809129600,
+        "counted": 0,
+        "end": "2027-03-31",
+        "filings": [
+          {
+            "accession": "0002112883-26-000008",
+            "box": false,
+            "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+            "counted": 0,
+            "form": "4",
+            "how": "llm",
+            "lines": [
+              {
+                "date": "2026-05-20",
+                "held": "D",
+                "notes": "F1,F2",
+                "units": 117000000,
+                "why": "tax_cover"
+              }
+            ],
+            "quotes": {
+              "F1,F2": "Represents shares of Class A common stock sold solely to cover tax withholding obligations in connection with the vesting and settlement of restricted stock units."
+            },
+            "sha256": "f32d86e9c76b218a49fa6c4c2a79052a5ebfd8c64fed622bbc40ced1a505bfc0"
+          },
+          {
+            "accession": "0002112883-26-000016",
+            "box": true,
+            "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+            "counted": 0,
+            "form": "4",
+            "how": "llm",
+            "lines": [
+              {
+                "date": "2026-11-20",
+                "held": "D",
+                "notes": "F1,F2",
+                "units": 102410000,
+                "why": "tax_cover"
+              }
+            ],
+            "quotes": {
+              "F1,F2": "Represents shares of Class A common stock sold solely to cover tax withholding obligations in connection with the vesting and settlement of RSUs."
+            },
+            "sha256": "0e9c8e37a711628c926367ccc2cf05b867c40ae1b9e27b38ee2c5893143ee508"
+          }
+        ],
+        "id": 0,
+        "indirect_ok": false,
+        "insider": "Stojanovic Danijela",
+        "issuer": "Gemini Space Station, Inc. (GEMI)",
+        "issuer_cik": 2055592,
+        "owner_cik": 2112883,
+        "plan_ok": false,
+        "poster": "0x4d5F38fB5DF3Ae94f50BD531BBb9b8c213001904",
+        "start": "2026-03-01",
+        "state": "active",
+        "tax_cover_ok": true
+      }
+    },
+    {
+      "label": "gemini-strict",
+      "args": [
+        2055592,
+        2112883,
+        0,
+        false,
+        false,
+        false
+      ],
+      "id": 1,
+      "post": {
+        "hash": "0x56632ef2351005cd80acccb9535aaca9cf2640e39af7696411a684c9d1605dda",
+        "status": "ACCEPTED",
+        "exec": "SUCCESS",
+        "error": null,
+        "votes": [
+          "AGREE",
+          "IDLE",
+          "AGREE",
+          "IDLE",
+          "AGREE"
+        ],
+        "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":1\\\"insider\\\":\\\"Stojanovic Danijela\\\"\\\"issuer\\\":\\\"Gemini Space Station, Inc. (GEMI)\\\"}\"}",
+        "attempts": [
+          {
+            "hash": "0x56632ef2351005cd80acccb9535aaca9cf2640e39af7696411a684c9d1605dda",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":1\\\"insider\\\":\\\"Stojanovic Danijela\\\"\\\"issuer\\\":\\\"Gemini Space Station, Inc. (GEMI)\\\"}\"}"
+          }
+        ]
+      },
+      "claims": [
+        {
+          "accession": "0002112883-26-000008",
+          "tx": {
+            "hash": "0x64fc6f60b2cb83033ca6d650a81817a7928ff60252b86ec8e5beaa3b9f816257",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"accession\\\":\\\"0002112883-26-000008\\\"\\\"allowance\\\":0\\\"broken\\\":true\\\"counted\\\":117000000\\\"counted_total\\\":117000000\\\"how\\\":\\\"code\\\"\\\"id\\\":1\\\"paid_to_claimant\\\":1000000000000000000\\\"sale_lines\\\":1\\\"state\\\":\\\"broken\\\"}\"}",
+            "attempts": [
+              {
+                "hash": "0x64fc6f60b2cb83033ca6d650a81817a7928ff60252b86ec8e5beaa3b9f816257",
+                "status": "ACCEPTED",
+                "exec": "SUCCESS",
+                "error": null,
+                "votes": [
+                  "AGREE",
+                  "IDLE",
+                  "AGREE",
+                  "IDLE",
+                  "AGREE"
+                ],
+                "message": "{\"readable\":\"{\\\"accession\\\":\\\"0002112883-26-000008\\\"\\\"allowance\\\":0\\\"broken\\\":true\\\"counted\\\":117000000\\\"counted_total\\\":117000000\\\"how\\\":\\\"code\\\"\\\"id\\\":1\\\"paid_to_claimant\\\":1000000000000000000\\\"sale_lines\\\":1\\\"state\\\":\\\"broken\\\"}\"}"
+              }
+            ]
+          },
+          "after": {
+            "state": "broken",
+            "amount": 0,
+            "counted": 117000000,
+            "last": {
+              "accession": "0002112883-26-000008",
+              "box": false,
+              "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+              "counted": 117000000,
+              "form": "4",
+              "how": "code",
+              "lines": [
+                {
+                  "date": "2026-05-20",
+                  "held": "D",
+                  "notes": "F1,F2",
+                  "units": 117000000,
+                  "why": "counted"
+                }
+              ],
+              "quotes": {},
+              "sha256": "f32d86e9c76b218a49fa6c4c2a79052a5ebfd8c64fed622bbc40ced1a505bfc0"
+            }
+          }
+        }
+      ],
+      "final": {
+        "allowance": 0,
+        "amount": 0,
+        "broken_by": "0002112883-26-000008",
+        "claims_close": 1809129600,
+        "counted": 117000000,
+        "end": "2027-03-31",
+        "filings": [
+          {
+            "accession": "0002112883-26-000008",
+            "box": false,
+            "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+            "counted": 117000000,
+            "form": "4",
+            "how": "code",
+            "lines": [
+              {
+                "date": "2026-05-20",
+                "held": "D",
+                "notes": "F1,F2",
+                "units": 117000000,
+                "why": "counted"
+              }
+            ],
+            "quotes": {},
+            "sha256": "f32d86e9c76b218a49fa6c4c2a79052a5ebfd8c64fed622bbc40ced1a505bfc0"
+          }
+        ],
+        "id": 1,
+        "indirect_ok": false,
+        "insider": "Stojanovic Danijela",
+        "issuer": "Gemini Space Station, Inc. (GEMI)",
+        "issuer_cik": 2055592,
+        "owner_cik": 2112883,
+        "plan_ok": false,
+        "poster": "0x4d5F38fB5DF3Ae94f50BD531BBb9b8c213001904",
+        "start": "2026-03-01",
+        "state": "broken",
+        "tax_cover_ok": false
+      }
+    },
+    {
+      "label": "circle-director",
+      "args": [
+        1876042,
+        1929125,
+        0,
+        true,
+        true,
+        true
+      ],
+      "id": 2,
+      "post": {
+        "hash": "0xbf40afe81076d130d1db4ff421d9a37c276e23d78e0e17d6e22a596c7994999a",
+        "status": "ACCEPTED",
+        "exec": "SUCCESS",
+        "error": null,
+        "votes": [
+          "AGREE",
+          "IDLE",
+          "AGREE",
+          "IDLE",
+          "AGREE"
+        ],
+        "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":2\\\"insider\\\":\\\"Ostling Danita K\\\"\\\"issuer\\\":\\\"Circle Internet Group, Inc. (CRCL)\\\"}\"}",
+        "attempts": [
+          {
+            "hash": "0xbf40afe81076d130d1db4ff421d9a37c276e23d78e0e17d6e22a596c7994999a",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":2\\\"insider\\\":\\\"Ostling Danita K\\\"\\\"issuer\\\":\\\"Circle Internet Group, Inc. (CRCL)\\\"}\"}"
+          }
+        ]
+      },
+      "claims": [
+        {
+          "accession": "0001876042-26-000251",
+          "tx": {
+            "hash": "0x2fccc681dddf045eb9856c2a4edac9e19135231412f2265e21d8d2831f5726a1",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"accession\\\":\\\"0001876042-26-000251\\\"\\\"allowance\\\":0\\\"broken\\\":true\\\"counted\\\":200000000\\\"counted_total\\\":200000000\\\"how\\\":\\\"llm\\\"\\\"id\\\":2\\\"paid_to_claimant\\\":1000000000000000000\\\"sale_lines\\\":1\\\"state\\\":\\\"broken\\\"}\"}",
+            "attempts": [
+              {
+                "hash": "0x2fccc681dddf045eb9856c2a4edac9e19135231412f2265e21d8d2831f5726a1",
+                "status": "ACCEPTED",
+                "exec": "SUCCESS",
+                "error": null,
+                "votes": [
+                  "AGREE",
+                  "IDLE",
+                  "AGREE",
+                  "IDLE",
+                  "AGREE"
+                ],
+                "message": "{\"readable\":\"{\\\"accession\\\":\\\"0001876042-26-000251\\\"\\\"allowance\\\":0\\\"broken\\\":true\\\"counted\\\":200000000\\\"counted_total\\\":200000000\\\"how\\\":\\\"llm\\\"\\\"id\\\":2\\\"paid_to_claimant\\\":1000000000000000000\\\"sale_lines\\\":1\\\"state\\\":\\\"broken\\\"}\"}"
+              }
+            ]
+          },
+          "after": {
+            "state": "broken",
+            "amount": 0,
+            "counted": 200000000,
+            "last": {
+              "accession": "0001876042-26-000251",
+              "box": false,
+              "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+              "counted": 200000000,
+              "form": "4",
+              "how": "llm",
+              "lines": [
+                {
+                  "date": "2026-08-06",
+                  "held": "D",
+                  "notes": "F1,F2",
+                  "units": 200000000,
+                  "why": "counted"
+                }
+              ],
+              "quotes": {},
+              "sha256": "fefc4be4d8a742a0719edc79cb5a0b22321e51819c59d215c1026ac26271b31f"
+            }
+          }
+        }
+      ],
+      "final": {
+        "allowance": 0,
+        "amount": 0,
+        "broken_by": "0001876042-26-000251",
+        "claims_close": 1809129600,
+        "counted": 200000000,
+        "end": "2027-03-31",
+        "filings": [
+          {
+            "accession": "0001876042-26-000251",
+            "box": false,
+            "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+            "counted": 200000000,
+            "form": "4",
+            "how": "llm",
+            "lines": [
+              {
+                "date": "2026-08-06",
+                "held": "D",
+                "notes": "F1,F2",
+                "units": 200000000,
+                "why": "counted"
+              }
+            ],
+            "quotes": {},
+            "sha256": "fefc4be4d8a742a0719edc79cb5a0b22321e51819c59d215c1026ac26271b31f"
+          }
+        ],
+        "id": 2,
+        "indirect_ok": true,
+        "insider": "Ostling Danita K",
+        "issuer": "Circle Internet Group, Inc. (CRCL)",
+        "issuer_cik": 1876042,
+        "owner_cik": 1929125,
+        "plan_ok": true,
+        "poster": "0x4d5F38fB5DF3Ae94f50BD531BBb9b8c213001904",
+        "start": "2026-03-01",
+        "state": "broken",
+        "tax_cover_ok": true
+      }
+    },
+    {
+      "label": "circle-officer",
+      "args": [
+        1876042,
+        1874409,
+        0,
+        false,
+        true,
+        false
+      ],
+      "id": 3,
+      "post": {
+        "hash": "0x49c8688052ab67eff9faf52f0cc5130d5edd9fb2248587ef167037828c49e4ab",
+        "status": "ACCEPTED",
+        "exec": "SUCCESS",
+        "error": null,
+        "votes": [
+          "AGREE",
+          "IDLE",
+          "AGREE",
+          "IDLE",
+          "AGREE"
+        ],
+        "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":3\\\"insider\\\":\\\"Schulz Tamara L\\\"\\\"issuer\\\":\\\"Circle Internet Group, Inc. (CRCL)\\\"}\"}",
+        "attempts": [
+          {
+            "hash": "0x49c8688052ab67eff9faf52f0cc5130d5edd9fb2248587ef167037828c49e4ab",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":3\\\"insider\\\":\\\"Schulz Tamara L\\\"\\\"issuer\\\":\\\"Circle Internet Group, Inc. (CRCL)\\\"}\"}"
+          }
+        ]
+      },
+      "claims": [
+        {
+          "accession": "0001874409-26-000001",
+          "tx": {
+            "hash": "0xb98c9b7a1797fc14d7bbb81754d945b06afc0f34b091df2fc503c75aaf0cf1f0",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "IDLE",
+              "IDLE",
+              "AGREE",
+              "AGREE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"accession\\\":\\\"0001874409-26-000001\\\"\\\"allowance\\\":0\\\"broken\\\":false\\\"counted\\\":0\\\"counted_total\\\":0\\\"how\\\":\\\"llm\\\"\\\"id\\\":3\\\"paid_to_claimant\\\":0\\\"sale_lines\\\":2\\\"state\\\":\\\"active\\\"}\"}",
+            "attempts": [
+              {
+                "hash": "0xb98c9b7a1797fc14d7bbb81754d945b06afc0f34b091df2fc503c75aaf0cf1f0",
+                "status": "ACCEPTED",
+                "exec": "SUCCESS",
+                "error": null,
+                "votes": [
+                  "IDLE",
+                  "IDLE",
+                  "AGREE",
+                  "AGREE",
+                  "AGREE"
+                ],
+                "message": "{\"readable\":\"{\\\"accession\\\":\\\"0001874409-26-000001\\\"\\\"allowance\\\":0\\\"broken\\\":false\\\"counted\\\":0\\\"counted_total\\\":0\\\"how\\\":\\\"llm\\\"\\\"id\\\":3\\\"paid_to_claimant\\\":0\\\"sale_lines\\\":2\\\"state\\\":\\\"active\\\"}\"}"
+              }
+            ]
+          },
+          "after": {
+            "state": "active",
+            "amount": "1000000000000000000",
+            "counted": 0,
+            "last": {
+              "accession": "0001874409-26-000001",
+              "box": true,
+              "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+              "counted": 0,
+              "form": "4",
+              "how": "llm",
+              "lines": [
+                {
+                  "date": "2026-12-01",
+                  "held": "D",
+                  "notes": "F2",
+                  "units": 50030000,
+                  "why": "plan"
+                },
+                {
+                  "date": "2026-12-02",
+                  "held": "D",
+                  "notes": "F2,F3",
+                  "units": 24790000,
+                  "why": "plan"
+                }
+              ],
+              "quotes": {
+                "F2": "The reported sale was made pursuant to a 10b5-1 trading plan.",
+                "F2,F3": "The reported sale was made pursuant to a 10b5-1 trading plan."
+              },
+              "sha256": "9787e31668967d27aa85b3a8a3d5dee9cb663efc13716186d0f701b105eded98"
+            }
+          }
+        },
+        {
+          "accession": "0001876042-26-000251",
+          "tx": {
+            "hash": "0xfd1d2ccc1777bd5ddf399e8cf267c8f894b119e0ae39bc7103e271e007dab1ee",
+            "status": "ACCEPTED",
+            "exec": "ERROR",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "[EXPECTED] filing 0001876042-26-000251 was not filed by this insider",
+            "attempts": [
+              {
+                "hash": "0xfd1d2ccc1777bd5ddf399e8cf267c8f894b119e0ae39bc7103e271e007dab1ee",
+                "status": "ACCEPTED",
+                "exec": "ERROR",
+                "error": null,
+                "votes": [
+                  "AGREE",
+                  "IDLE",
+                  "AGREE",
+                  "IDLE",
+                  "AGREE"
+                ],
+                "message": "[EXPECTED] filing 0001876042-26-000251 was not filed by this insider"
+              }
+            ]
+          },
+          "after": {
+            "state": "active",
+            "amount": "1000000000000000000",
+            "counted": 0,
+            "last": null
+          }
+        },
+        {
+          "accession": "0001876042-26-000999",
+          "tx": {
+            "hash": "0xf4c22641b969c07df607d1aaa96e20ab036016bb58cd273dbcb158f28c9c5b59",
+            "status": "ACCEPTED",
+            "exec": "ERROR",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "AGREE",
+              "AGREE",
+              "IDLE",
+              "IDLE"
+            ],
+            "message": "[EXPECTED] the SEC has no filing 0001876042-26-000999 about this issuer",
+            "attempts": [
+              {
+                "hash": "0xf4c22641b969c07df607d1aaa96e20ab036016bb58cd273dbcb158f28c9c5b59",
+                "status": "ACCEPTED",
+                "exec": "ERROR",
+                "error": null,
+                "votes": [
+                  "AGREE",
+                  "AGREE",
+                  "AGREE",
+                  "IDLE",
+                  "IDLE"
+                ],
+                "message": "[EXPECTED] the SEC has no filing 0001876042-26-000999 about this issuer"
+              }
+            ]
+          },
+          "after": {
+            "state": "active",
+            "amount": "1000000000000000000",
+            "counted": 0,
+            "last": null
+          }
+        }
+      ],
+      "final": {
+        "allowance": 0,
+        "amount": "1000000000000000000",
+        "broken_by": "",
+        "claims_close": 1809129600,
+        "counted": 0,
+        "end": "2027-03-31",
+        "filings": [
+          {
+            "accession": "0001874409-26-000001",
+            "box": true,
+            "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+            "counted": 0,
+            "form": "4",
+            "how": "llm",
+            "lines": [
+              {
+                "date": "2026-12-01",
+                "held": "D",
+                "notes": "F2",
+                "units": 50030000,
+                "why": "plan"
+              },
+              {
+                "date": "2026-12-02",
+                "held": "D",
+                "notes": "F2,F3",
+                "units": 24790000,
+                "why": "plan"
+              }
+            ],
+            "quotes": {
+              "F2": "The reported sale was made pursuant to a 10b5-1 trading plan.",
+              "F2,F3": "The reported sale was made pursuant to a 10b5-1 trading plan."
+            },
+            "sha256": "9787e31668967d27aa85b3a8a3d5dee9cb663efc13716186d0f701b105eded98"
+          }
+        ],
+        "id": 3,
+        "indirect_ok": false,
+        "insider": "Schulz Tamara L",
+        "issuer": "Circle Internet Group, Inc. (CRCL)",
+        "issuer_cik": 1876042,
+        "owner_cik": 1874409,
+        "plan_ok": true,
+        "poster": "0x4d5F38fB5DF3Ae94f50BD531BBb9b8c213001904",
+        "start": "2026-03-01",
+        "state": "active",
+        "tax_cover_ok": false
+      }
+    },
+    {
+      "label": "circle-ceo",
+      "args": [
+        1876042,
+        1539940,
+        60000,
+        false,
+        false,
+        true
+      ],
+      "id": 4,
+      "post": {
+        "hash": "0xd26b70425f5b06cd28ceae5408d658115ed5b638904fd0e34686af003012a9d0",
+        "status": "ACCEPTED",
+        "exec": "SUCCESS",
+        "error": null,
+        "votes": [
+          "AGREE",
+          "IDLE",
+          "AGREE",
+          "IDLE",
+          "AGREE"
+        ],
+        "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":4\\\"insider\\\":\\\"Allaire Jeremy\\\"\\\"issuer\\\":\\\"Circle Internet Group, Inc. (CRCL)\\\"}\"}",
+        "attempts": [
+          {
+            "hash": "0xd26b70425f5b06cd28ceae5408d658115ed5b638904fd0e34686af003012a9d0",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":4\\\"insider\\\":\\\"Allaire Jeremy\\\"\\\"issuer\\\":\\\"Circle Internet Group, Inc. (CRCL)\\\"}\"}"
+          }
+        ]
+      },
+      "claims": [
+        {
+          "accession": "0001876042-26-000312",
+          "tx": {
+            "hash": "0xae1eb710f52548596c8dd71036d726d3257e89f501df5c5320660b1e47006427",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"accession\\\":\\\"0001876042-26-000312\\\"\\\"allowance\\\":600000000\\\"broken\\\":false\\\"counted\\\":562050000\\\"counted_total\\\":562050000\\\"how\\\":\\\"code\\\"\\\"id\\\":4\\\"paid_to_claimant\\\":0\\\"sale_lines\\\":30\\\"state\\\":\\\"active\\\"}\"}",
+            "attempts": [
+              {
+                "hash": "0xae1eb710f52548596c8dd71036d726d3257e89f501df5c5320660b1e47006427",
+                "status": "ACCEPTED",
+                "exec": "SUCCESS",
+                "error": null,
+                "votes": [
+                  "AGREE",
+                  "IDLE",
+                  "AGREE",
+                  "IDLE",
+                  "AGREE"
+                ],
+                "message": "{\"readable\":\"{\\\"accession\\\":\\\"0001876042-26-000312\\\"\\\"allowance\\\":600000000\\\"broken\\\":false\\\"counted\\\":562050000\\\"counted_total\\\":562050000\\\"how\\\":\\\"code\\\"\\\"id\\\":4\\\"paid_to_claimant\\\":0\\\"sale_lines\\\":30\\\"state\\\":\\\"active\\\"}\"}"
+              }
+            ]
+          },
+          "after": {
+            "state": "active",
+            "amount": "1000000000000000000",
+            "counted": 562050000,
+            "last": {
+              "accession": "0001876042-26-000312",
+              "box": true,
+              "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+              "counted": 562050000,
+              "form": "4",
+              "how": "code",
+              "lines": [
+                {
+                  "date": "2026-11-05",
+                  "held": "D",
+                  "notes": "F1,F2",
+                  "units": 18950000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "D",
+                  "notes": "F1,F3",
+                  "units": 85480000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "D",
+                  "notes": "F1,F4",
+                  "units": 103160000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "D",
+                  "notes": "F1,F5",
+                  "units": 125190000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "D",
+                  "notes": "F1,F6",
+                  "units": 164270000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "D",
+                  "notes": "F1,F7",
+                  "units": 26170000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "D",
+                  "notes": "F1,F8",
+                  "units": 7230000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "D",
+                  "notes": "F1,F9",
+                  "units": 19960000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "D",
+                  "notes": "F1,F10",
+                  "units": 7090000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "D",
+                  "notes": "F1,F11,F12",
+                  "units": 4550000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F2,F13",
+                  "units": 510000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F3,F13",
+                  "units": 2300000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F4,F13",
+                  "units": 2790000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F5,F13",
+                  "units": 3380000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F6,F13",
+                  "units": 4440000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F7,F13",
+                  "units": 700000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F8,F13",
+                  "units": 190000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F9,F13",
+                  "units": 540000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F10,F13",
+                  "units": 190000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F11,F13",
+                  "units": 120000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F2,F13",
+                  "units": 510000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F3,F13",
+                  "units": 2300000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F4,F13",
+                  "units": 2790000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F5,F13",
+                  "units": 3370000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F6,F13",
+                  "units": 4430000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F7,F13",
+                  "units": 710000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F8,F13",
+                  "units": 190000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F9,F13",
+                  "units": 540000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F10,F13",
+                  "units": 200000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-11-05",
+                  "held": "I",
+                  "notes": "F1,F13",
+                  "units": 120000,
+                  "why": "indirect"
+                }
+              ],
+              "quotes": {},
+              "sha256": "b541d8307d89682b9b3224e75636560199bce1536510c2e388436789f93fbabb"
+            }
+          }
+        },
+        {
+          "accession": "0001876042-26-000288",
+          "tx": {
+            "hash": "0x2ebaa027a30c314207ad2feea19072c9971a24adda8e4d008d806756c9e3fa07",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "AGREE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"accession\\\":\\\"0001876042-26-000288\\\"\\\"allowance\\\":600000000\\\"broken\\\":true\\\"counted\\\":562000000\\\"counted_total\\\":1124050000\\\"how\\\":\\\"code\\\"\\\"id\\\":4\\\"paid_to_claimant\\\":1000000000000000000\\\"sale_lines\\\":20\\\"state\\\":\\\"broken\\\"}\"}",
+            "attempts": [
+              {
+                "hash": "0x2ebaa027a30c314207ad2feea19072c9971a24adda8e4d008d806756c9e3fa07",
+                "status": "ACCEPTED",
+                "exec": "SUCCESS",
+                "error": null,
+                "votes": [
+                  "AGREE",
+                  "IDLE",
+                  "AGREE",
+                  "IDLE",
+                  "AGREE"
+                ],
+                "message": "{\"readable\":\"{\\\"accession\\\":\\\"0001876042-26-000288\\\"\\\"allowance\\\":600000000\\\"broken\\\":true\\\"counted\\\":562000000\\\"counted_total\\\":1124050000\\\"how\\\":\\\"code\\\"\\\"id\\\":4\\\"paid_to_claimant\\\":1000000000000000000\\\"sale_lines\\\":20\\\"state\\\":\\\"broken\\\"}\"}"
+              }
+            ]
+          },
+          "after": {
+            "state": "broken",
+            "amount": 0,
+            "counted": 1124050000,
+            "last": {
+              "accession": "0001876042-26-000288",
+              "box": true,
+              "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+              "counted": 562000000,
+              "form": "4",
+              "how": "code",
+              "lines": [
+                {
+                  "date": "2026-10-05",
+                  "held": "D",
+                  "notes": "F1,F2",
+                  "units": 130350000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "D",
+                  "notes": "F1,F3",
+                  "units": 331450000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "D",
+                  "notes": "F1,F4",
+                  "units": 86660000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "D",
+                  "notes": "F1,F5,F6",
+                  "units": 13540000,
+                  "why": "counted"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F2,F7",
+                  "units": 3510000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F3,F7",
+                  "units": 8940000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F4,F7",
+                  "units": 2340000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F5,F7",
+                  "units": 370000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F2,F7",
+                  "units": 3520000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F3,F7",
+                  "units": 8940000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F4,F7",
+                  "units": 2340000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F5,F7",
+                  "units": 360000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F2,F7",
+                  "units": 3520000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F3,F7",
+                  "units": 8940000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F4,F7",
+                  "units": 2330000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F5,F7",
+                  "units": 370000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F2,F7",
+                  "units": 3520000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F3,F7",
+                  "units": 8950000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F4,F7",
+                  "units": 2330000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-10-05",
+                  "held": "I",
+                  "notes": "F1,F5,F7",
+                  "units": 360000,
+                  "why": "indirect"
+                }
+              ],
+              "quotes": {},
+              "sha256": "3e9bc2d6c9f7c75fb86df6bed95b107958a70a6435d672382839a12171cb5c30"
+            }
+          }
+        }
+      ],
+      "final": {
+        "allowance": 600000000,
+        "amount": 0,
+        "broken_by": "0001876042-26-000288",
+        "claims_close": 1809129600,
+        "counted": 1124050000,
+        "end": "2027-03-31",
+        "filings": [
+          {
+            "accession": "0001876042-26-000312",
+            "box": true,
+            "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+            "counted": 562050000,
+            "form": "4",
+            "how": "code",
+            "lines": [
+              {
+                "date": "2026-11-05",
+                "held": "D",
+                "notes": "F1,F2",
+                "units": 18950000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "D",
+                "notes": "F1,F3",
+                "units": 85480000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "D",
+                "notes": "F1,F4",
+                "units": 103160000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "D",
+                "notes": "F1,F5",
+                "units": 125190000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "D",
+                "notes": "F1,F6",
+                "units": 164270000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "D",
+                "notes": "F1,F7",
+                "units": 26170000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "D",
+                "notes": "F1,F8",
+                "units": 7230000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "D",
+                "notes": "F1,F9",
+                "units": 19960000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "D",
+                "notes": "F1,F10",
+                "units": 7090000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "D",
+                "notes": "F1,F11,F12",
+                "units": 4550000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F2,F13",
+                "units": 510000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F3,F13",
+                "units": 2300000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F4,F13",
+                "units": 2790000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F5,F13",
+                "units": 3380000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F6,F13",
+                "units": 4440000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F7,F13",
+                "units": 700000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F8,F13",
+                "units": 190000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F9,F13",
+                "units": 540000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F10,F13",
+                "units": 190000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F11,F13",
+                "units": 120000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F2,F13",
+                "units": 510000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F3,F13",
+                "units": 2300000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F4,F13",
+                "units": 2790000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F5,F13",
+                "units": 3370000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F6,F13",
+                "units": 4430000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F7,F13",
+                "units": 710000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F8,F13",
+                "units": 190000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F9,F13",
+                "units": 540000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F10,F13",
+                "units": 200000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-11-05",
+                "held": "I",
+                "notes": "F1,F13",
+                "units": 120000,
+                "why": "indirect"
+              }
+            ],
+            "quotes": {},
+            "sha256": "b541d8307d89682b9b3224e75636560199bce1536510c2e388436789f93fbabb"
+          },
+          {
+            "accession": "0001876042-26-000288",
+            "box": true,
+            "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+            "counted": 562000000,
+            "form": "4",
+            "how": "code",
+            "lines": [
+              {
+                "date": "2026-10-05",
+                "held": "D",
+                "notes": "F1,F2",
+                "units": 130350000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "D",
+                "notes": "F1,F3",
+                "units": 331450000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "D",
+                "notes": "F1,F4",
+                "units": 86660000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "D",
+                "notes": "F1,F5,F6",
+                "units": 13540000,
+                "why": "counted"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F2,F7",
+                "units": 3510000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F3,F7",
+                "units": 8940000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F4,F7",
+                "units": 2340000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F5,F7",
+                "units": 370000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F2,F7",
+                "units": 3520000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F3,F7",
+                "units": 8940000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F4,F7",
+                "units": 2340000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F5,F7",
+                "units": 360000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F2,F7",
+                "units": 3520000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F3,F7",
+                "units": 8940000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F4,F7",
+                "units": 2330000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F5,F7",
+                "units": 370000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F2,F7",
+                "units": 3520000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F3,F7",
+                "units": 8950000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F4,F7",
+                "units": 2330000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-10-05",
+                "held": "I",
+                "notes": "F1,F5,F7",
+                "units": 360000,
+                "why": "indirect"
+              }
+            ],
+            "quotes": {},
+            "sha256": "3e9bc2d6c9f7c75fb86df6bed95b107958a70a6435d672382839a12171cb5c30"
+          }
+        ],
+        "id": 4,
+        "indirect_ok": true,
+        "insider": "Allaire Jeremy",
+        "issuer": "Circle Internet Group, Inc. (CRCL)",
+        "issuer_cik": 1876042,
+        "owner_cik": 1539940,
+        "plan_ok": false,
+        "poster": "0x4d5F38fB5DF3Ae94f50BD531BBb9b8c213001904",
+        "start": "2026-03-01",
+        "state": "broken",
+        "tax_cover_ok": false
+      }
+    },
+    {
+      "label": "gemini-fund",
+      "args": [
+        2055592,
+        2081003,
+        0,
+        false,
+        false,
+        true
+      ],
+      "id": 5,
+      "post": {
+        "hash": "0xa6a71d72ff8e18b03b01ee946e66e17476919aedb9d64328e52cb3f740ff6686",
+        "status": "ACCEPTED",
+        "exec": "SUCCESS",
+        "error": null,
+        "votes": [
+          "AGREE",
+          "AGREE",
+          "IDLE",
+          "IDLE",
+          "AGREE"
+        ],
+        "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":5\\\"insider\\\":\\\"Jaitly Sachin Chand\\\"\\\"issuer\\\":\\\"Gemini Space Station, Inc. (GEMI)\\\"}\"}",
+        "attempts": [
+          {
+            "hash": "0xa6a71d72ff8e18b03b01ee946e66e17476919aedb9d64328e52cb3f740ff6686",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "AGREE",
+              "IDLE",
+              "IDLE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"claims_close\\\":1809129600\\\"id\\\":5\\\"insider\\\":\\\"Jaitly Sachin Chand\\\"\\\"issuer\\\":\\\"Gemini Space Station, Inc. (GEMI)\\\"}\"}"
+          }
+        ]
+      },
+      "claims": [
+        {
+          "accession": "0001213900-26-027675",
+          "tx": {
+            "hash": "0xe5b3234d14d26cd5531197a4a1fda2efc3d91ab6f9c37be0cefecf5321258840",
+            "status": "ACCEPTED",
+            "exec": "SUCCESS",
+            "error": null,
+            "votes": [
+              "AGREE",
+              "IDLE",
+              "IDLE",
+              "AGREE",
+              "AGREE"
+            ],
+            "message": "{\"readable\":\"{\\\"accession\\\":\\\"0001213900-26-027675\\\"\\\"allowance\\\":0\\\"broken\\\":false\\\"counted\\\":0\\\"counted_total\\\":0\\\"how\\\":\\\"code\\\"\\\"id\\\":5\\\"paid_to_claimant\\\":0\\\"sale_lines\\\":2\\\"state\\\":\\\"active\\\"}\"}",
+            "attempts": [
+              {
+                "hash": "0xe5b3234d14d26cd5531197a4a1fda2efc3d91ab6f9c37be0cefecf5321258840",
+                "status": "ACCEPTED",
+                "exec": "SUCCESS",
+                "error": null,
+                "votes": [
+                  "AGREE",
+                  "IDLE",
+                  "IDLE",
+                  "AGREE",
+                  "AGREE"
+                ],
+                "message": "{\"readable\":\"{\\\"accession\\\":\\\"0001213900-26-027675\\\"\\\"allowance\\\":0\\\"broken\\\":false\\\"counted\\\":0\\\"counted_total\\\":0\\\"how\\\":\\\"code\\\"\\\"id\\\":5\\\"paid_to_claimant\\\":0\\\"sale_lines\\\":2\\\"state\\\":\\\"active\\\"}\"}"
+              }
+            ]
+          },
+          "after": {
+            "state": "active",
+            "amount": "1000000000000000000",
+            "counted": 0,
+            "last": {
+              "accession": "0001213900-26-027675",
+              "box": false,
+              "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+              "counted": 0,
+              "form": "4",
+              "how": "code",
+              "lines": [
+                {
+                  "date": "2026-03-11",
+                  "held": "I",
+                  "notes": "F1,F2,F3",
+                  "units": 357130000,
+                  "why": "indirect"
+                },
+                {
+                  "date": "2026-03-11",
+                  "held": "I",
+                  "notes": "F2,F3,F4",
+                  "units": 39950000,
+                  "why": "indirect"
+                }
+              ],
+              "quotes": {},
+              "sha256": "ab0f60964351be7bb9d333a63f4f3533082fb442926182a80a9b0f62ce11b6e8"
+            }
+          }
+        }
+      ],
+      "final": {
+        "allowance": 0,
+        "amount": "1000000000000000000",
+        "broken_by": "",
+        "claims_close": 1809129600,
+        "counted": 0,
+        "end": "2027-03-31",
+        "filings": [
+          {
+            "accession": "0001213900-26-027675",
+            "box": false,
+            "by": "0x3fC8Bc1224a627C61A92ff9569923aDDC495E07b",
+            "counted": 0,
+            "form": "4",
+            "how": "code",
+            "lines": [
+              {
+                "date": "2026-03-11",
+                "held": "I",
+                "notes": "F1,F2,F3",
+                "units": 357130000,
+                "why": "indirect"
+              },
+              {
+                "date": "2026-03-11",
+                "held": "I",
+                "notes": "F2,F3,F4",
+                "units": 39950000,
+                "why": "indirect"
+              }
+            ],
+            "quotes": {},
+            "sha256": "ab0f60964351be7bb9d333a63f4f3533082fb442926182a80a9b0f62ce11b6e8"
+          }
+        ],
+        "id": 5,
+        "indirect_ok": true,
+        "insider": "Jaitly Sachin Chand",
+        "issuer": "Gemini Space Station, Inc. (GEMI)",
+        "issuer_cik": 2055592,
+        "owner_cik": 2081003,
+        "plan_ok": false,
+        "poster": "0x4d5F38fB5DF3Ae94f50BD531BBb9b8c213001904",
+        "start": "2026-03-01",
+        "state": "active",
+        "tax_cover_ok": false
+      }
+    }
+  ],
+  "finished": 1796606844
+}

@@ -1,0 +1,10 @@
+{
+  "network": "studionet",
+  "deployments": [
+    {
+      "name": "InsiderPledge",
+      "address": "0x93b926f0Ad2A13767e3ad6f2607fc2CAe5d54e57",
+      "source": "contracts/insider_pledge.py"
+    }
+  ]
+}
