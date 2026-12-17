@@ -4,7 +4,13 @@
 
 Code settles everything the form states as a field: issuer, insider, form type, trade date, transaction code, direct or indirect ownership, the Rule 10b5-1 box, share counts. A model is asked one narrow thing, and only when the pledge has an exception that needs it: do the footnotes attached to this sale say it was a tax sell-to-cover, or a plan sale? It has to quote the footnote, and code checks the quote is there.
 
-**Contract (Studionet):** [`0x93b926f0Ad2A13767e3ad6f2607fc2CAe5d54e57`](https://explorer-studio.genlayer.com/address/0x93b926f0Ad2A13767e3ad6f2607fc2CAe5d54e57) · source sha256 `18589ac8917288abee62fdc1037cf4d6edbbf586b429e2c30a0d968c36d7a9cf`, checked against the deployed code with [glcheck](https://github.com/zldqms6/glcheck)
+**Contract (Studionet):** [`0x68A5542a45Fa91Fb80Eabc1614b07A15F4f970bF`](https://explorer-studio.genlayer.com/address/0x68A5542a45Fa91Fb80Eabc1614b07A15F4f970bF) · source sha256 `02da068c1a0d2cf7cf07ded797dfd7d4761b72f28ae3e2fc16793abd21996723`, checked against the deployed code with [glcheck](https://github.com/zldqms6/glcheck)
+
+## Fix after review (17 December 2026)
+
+The first version (`0x93b926f0Ad2A13767e3ad6f2607fc2CAe5d54e57`) was rejected for a real hole. A joint Form 4 lists several reporting owners in one table. It could name the pledged insider and a co-filer, and report an above-allowance sale as direct (`D`): the co-filer's own holding. The contract applied that `D` to the insider. Under a pledge that excuses the insider's indirect holdings, an excused sale could then break the pledge and pay the claimant.
+
+The XML of a joint filing does not say which owner each line belongs to, and footnotes that sometimes do are free text. So the rule is now the simple one: **a filing with more than one reporting owner is not evidence.** Every validator counts the `rptOwnerCik` entries in the file it downloaded itself and refuses the claim with the same `[EXPECTED]` error. Nothing is recorded, and the bond does not move. A leader that counted a joint filing gets no votes, because each validator refuses it from its own copy. Two new tests build a joint filing from the real Jaitly fund form and check exactly this: the attack with the line flipped to `D`, and the same joint form under a strict pledge in both ownership forms.
 
 ## Why I built this
 
@@ -67,7 +73,7 @@ sec.gov refuses clients that do not say who they are. The contract sends `Inside
 
 ## Live run on Studionet
 
-`node scripts/live_demo.mjs 0x93b926f0Ad2A13767e3ad6f2607fc2CAe5d54e57`, 7 December 2026, real filings on sec.gov. **The pledges are made up**: nobody at Gemini or Circle posted them, and these filings report ordinary, lawful, disclosed sales. Each pledge was posted today over trade dates 2026-03-01 to 2027-03-31 with a 1 GEN bond, so real filings from this year fall inside it. All 17 transactions reached consensus on the first attempt; every one is in `demo_result.json`.
+`node scripts/live_demo.mjs 0x68A5542a45Fa91Fb80Eabc1614b07A15F4f970bF`, 17 December 2026 (rerun on the fixed contract; the first run on 7 December gave the same results), real filings on sec.gov. **The pledges are made up**: nobody at Gemini or Circle posted them, and these filings report ordinary, lawful, disclosed sales. Each pledge was posted today over trade dates 2026-03-01 to 2027-03-31 with a 1 GEN bond, so real filings from this year fall inside it. All 17 transactions reached consensus on the first attempt; every one is in `demo_result.json`.
 
 | # | pledge | call | result | decided by | votes |
 |---|---|---|---|---|---|
@@ -89,7 +95,7 @@ sec.gov refuses clients that do not say who they are. The contract sends `Inside
 | 5 | Gemini director, indirect holdings excused | `post` | active | code | 3 agree |
 | 5 | | `claim(0001213900-26-027675)` 39,708 sh on 2026-03-11, a venture fund's | **excused, holds.** No model asked | code | 3 agree |
 
-Transactions: refused post `0xc48d19e5…`; pledge 0 `0xcde39163…` / `0xbfa14857…` / `0x18d461fd…`; pledge 1 `0x56632ef2…` / `0x64fc6f60…`; pledge 2 `0xbf40afe8…` / `0x2fccc681…`; pledge 3 `0x49c86880…` / `0xb98c9b7a…` / `0xfd1d2ccc…` / `0xf4c22641…`; pledge 4 `0xd26b7042…` / `0xae1eb710…` / `0x2ebaa027…`; pledge 5 `0xa6a71d72…` / `0xe5b3234d…` (full hashes in `demo_result.json`). Every round had five validators, three voting and two idle (not selected for that round).
+Transactions: refused post `0x65310866…`; pledge 0 `0xec5decff…` / `0x4a9deb49…` / `0x8112101e…`; pledge 1 `0xd2ef6f0c…` / `0x01a968fb…`; pledge 2 `0x0605c520…` / `0x01b2e677…`; pledge 3 `0xea925497…` / `0x4a7d834b…` / `0xbaf05c65…` / `0xdc36656e…`; pledge 4 `0x460a6831…` / `0xc85d5b5d…` / `0xa9cbc1fb…`; pledge 5 `0xba238ce8…` / `0xeb3eb902…` (full hashes in `demo_result.json`). Every round had five validators, three voting and two idle (not selected for that round).
 
 Pledges 0 and 1 are the point of the contract in two rows: the same filing, the same 11,700 shares, holds under one pledge and breaks the other, and the only thing a model did was read one footnote. The model was asked four times in this run (rows with "model") and read the footnotes the way a person would each time. That is four cases, all with clearly worded footnotes; I have not seen it on an ambiguous one.
 
@@ -114,12 +120,13 @@ py -3.12 -m venv .venv && .venv/Scripts/pip install -r requirements-test.txt
 .venv/Scripts/python -X utf8 -m pytest -q tests
 ```
 
-21 tests in gltest direct mode, no network. The filer records and Form 4 files are real sec.gov answers saved with `scripts/capture_fixture.py`. They cover: posting (names from the SEC, a person as issuer, a company as insider, an unknown CIK, bad arguments); code-only decisions (a no-exception pledge breaking without any model, a fund's sale excused or counted by the ownership field, the plan exception refused when the box is empty, sales outside the window, the allowance used up exactly and then exceeded, a 30-line filing split by ownership); filings that are someone else's, missing, an amendment or about another issuer (the last two are the real form with one field changed, marked synthetic); the model path (sell-to-cover excused with its quote, a sale with no stated reason counted, plan sales excused only under a pledge that allows them); validators (a model that reads the footnote differently votes no, plan-or-tax is one vote when both are excused, 17 ways a leader can lie about the lines, the count, the bytes or the quote, a validator that read a different file); malformed model answers including a real footnote quoted for the wrong line; sec.gov refusing or failing; fractional shares; and the claim period closing at the second release opens.
+23 tests in gltest direct mode, no network. The filer records and Form 4 files are real sec.gov answers saved with `scripts/capture_fixture.py`. They cover: posting (names from the SEC, a person as issuer, a company as insider, an unknown CIK, bad arguments); code-only decisions (a no-exception pledge breaking without any model, a fund's sale excused or counted by the ownership field, the plan exception refused when the box is empty, sales outside the window, the allowance used up exactly and then exceeded, a 30-line filing split by ownership); filings that are someone else's, missing, an amendment or about another issuer (the last two are the real form with one field changed, marked synthetic); the model path (sell-to-cover excused with its quote, a sale with no stated reason counted, plan sales excused only under a pledge that allows them); validators (a model that reads the footnote differently votes no, plan-or-tax is one vote when both are excused, 17 ways a leader can lie about the lines, the count, the bytes or the quote, a validator that read a different file); malformed model answers including a real footnote quoted for the wrong line; sec.gov refusing or failing; joint filings refused whatever the pledge excuses, including the co-filer's direct sale from review (synthetic: the real fund form with a second owner added); fractional shares; and the claim period closing at the second release opens.
 
 ## Limits
 
 - **It reads what the filing says.** A footnote is the insider's own statement. If it falsely says "sold to cover taxes", the contract excuses the sale. That statement is also a signed federal filing, which is the only reason relying on it is reasonable.
 - **Only open-market sales on original Forms 4 and 5.** Gifts (code `G`), shares withheld by the company for tax (`F`), dispositions back to the issuer (`D`) and anything in the derivative table are not counted. An insider who gifts shares to someone who then sells is not caught. Amended forms (4/A) are refused, because an amendment restates lines of the original and counting both would double them; a sale that only ever appears on an amendment is therefore missed.
+- **Joint filings are refused.** A Form 4 filed by the insider together with a fund, trust or spouse does not say whose each line is, so it is not evidence either way. An insider who only ever files jointly is not caught; the sales would have to be brought from a filing of their own.
 - **A late filing can be too late.** Form 4 is due in two business days and claims stay open 30 days after the window. A sale reported later than that, or only on a year-end Form 5 after the claim period, is not caught.
 - **Someone has to bring the filing.** The contract does not watch EDGAR. Whoever claims gets the whole bond, which is the incentive, and there is no stake, so a wrong claim only costs its fee. Each filing is examined once per pledge: if consensus excuses a sale wrongly, that decision stands.
 - **The first filing over the allowance takes the whole bond**, however small the excess. There is no proportional payout.
@@ -133,7 +140,7 @@ py -3.12 -m venv .venv && .venv/Scripts/pip install -r requirements-test.txt
 
 ```
 contracts/insider_pledge.py     the contract
-tests/test_insider_pledge.py    21 direct-mode tests
+tests/test_insider_pledge.py    23 direct-mode tests
 tests/fixtures/edgar.json       real sec.gov answers: 7 filer records, 9 Form 4 folders and files
 scripts/capture_fixture.py      re-captures the fixtures
 scripts/deploy.mjs              deploy with a local key and a fee preset

@@ -163,6 +163,62 @@ def test_a_fund_sale_is_excused_by_code_only_when_the_pledge_says_so(direct_vm, 
     assert (r["how"], r["counted"], r["broken"]) == ("code", 39_708 * UNIT, True)
 
 
+CO_FILER = 1999999   # a made-up second reporting owner (the fund itself, say)
+
+
+def joint(acc_issuer, acc, flip_to_direct=True):
+    """Synthetic: a real single-owner form with a second <reportingOwner> added, and its sale
+    lines reported as direct (D), the way a joint form shows the co-filer's own holding."""
+    url = form_url(acc_issuer, acc)
+    xml = FX[url]["body"]
+    co = ("<reportingOwner><reportingOwnerId><rptOwnerCik>%010d</rptOwnerCik>"
+          "<rptOwnerName>Co-filer Fund LP</rptOwnerName></reportingOwnerId></reportingOwner>" % CO_FILER)
+    i = xml.index("<reportingOwner>")
+    xml = xml[:i] + co + "\n    " + xml[i:]
+    if flip_to_direct:
+        xml = re.sub(r"(<directOrIndirectOwnership>\s*<value>)I(</value>)", r"\1D\2", xml)
+    return {url: (200, xml.encode("utf-8"))}
+
+
+def test_a_joint_filing_cannot_break_a_pledge_with_a_co_filers_direct_sale(direct_vm, direct_deploy, direct_alice, direct_bob):
+    # The attack from review: a joint Form 4 names the insider and a co-filer, and reports
+    # an above-allowance sale as direct (the co-filer's own holding). The pledge excuses the
+    # insider's indirect holdings. Read as the insider's, the D would break the pledge.
+    c = direct_deploy(CONTRACT)
+    pid = posted(direct_vm, c, GEMINI, JAITLY, direct_alice, indirect=True)   # allowance 0
+    override = joint(GEMINI, FUND)
+    serve(direct_vm, override=override)
+    direct_vm.sender = direct_bob
+    with direct_vm.expect_revert("is a joint filing by 2 reporting owners"):
+        c.claim(pid, FUND)
+    p = c.get_pledge(pid)
+    assert (p["state"], p["amount"], p["counted"], p["filings"]) == ("active", GEN, 0, [])
+    # a validator that reads the joint form refuses a leader that counted it, and agrees
+    # with a leader that refused it for the same reason
+    claimed(direct_vm, c, pid, FUND, direct_bob)                              # the real single-owner form
+    serve(direct_vm, override=override)
+    assert direct_vm.run_validator() is False
+    refused = Exception(f"[EXPECTED] filing {FUND} is a joint filing by 2 reporting owners; "
+                        "its sale lines cannot be attributed to this insider")
+    assert direct_vm.run_validator(leader_error=refused) is True
+
+
+def test_a_joint_filing_is_refused_whatever_the_pledge_excuses(direct_vm, direct_deploy, direct_alice, direct_bob):
+    # The same joint form against a strict pledge (nothing excused) and with the lines left
+    # as indirect: still no way to say whose sale each line is, so it is not evidence either way.
+    c = direct_deploy(CONTRACT)
+    pid = posted(direct_vm, c, GEMINI, JAITLY, direct_alice)
+    for flip in (True, False):
+        serve(direct_vm, override=joint(GEMINI, FUND, flip_to_direct=flip))
+        direct_vm.sender = direct_bob
+        with direct_vm.expect_revert("cannot be attributed to this insider"):
+            c.claim(pid, FUND)
+    assert c.status(pid)["state"] == "active"
+    # the insider's own single-owner filing still counts
+    r = claimed(direct_vm, c, pid, FUND, direct_bob)
+    assert (r["counted"], r["broken"]) == (39_708 * UNIT, True)
+
+
 def test_the_plan_exception_needs_the_ticked_box(direct_vm, direct_deploy, direct_alice, direct_bob):
     # May 2026: the 10b5-1 box on the form is empty. A pledge that excuses only plan sales
     # never asks a model about it, whatever the footnotes say.

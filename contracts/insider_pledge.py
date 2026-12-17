@@ -21,6 +21,10 @@ anyone can download. This contract reads that file.
             Once the count passes the allowance the bond goes to the claimant.
   release   the poster takes the bond back 30 days after the window ends if it held.
 
+A joint filing (one Form 4 by several reporting owners) is refused as evidence: its sale
+lines do not say which owner each belongs to, so a co-filer's direct sale could otherwise be
+counted against an insider whose indirect holdings the pledge excuses.
+
 A validator agrees only if it downloaded the same bytes (SHA-256 is in the result), found
 the same sales, excused the same ones and arrived at the same share count, and the
 leader's quotes are in the footnotes it read itself.
@@ -309,6 +313,14 @@ def examine(issuer_cik: int, owner_cik: int, accession: str, start: str, end: st
         raise gl.vm.UserError(f"{ERR_EXPECTED} filing {accession} is about another issuer")
     if owner_cik not in f["owners"]:
         raise gl.vm.UserError(f"{ERR_EXPECTED} filing {accession} was not filed by this insider")
+    if len(f["owners"]) > 1:
+        # A joint Form 4 has one table for all its reporting owners. A line's D or I is the
+        # form of ownership of whichever owner it belongs to, and the XML does not say which
+        # one that is. Reading it as the insider's could count a co-filer's direct sale
+        # against an insider whose holding is indirect and excused. So a joint filing is
+        # not evidence here: every validator refuses it on its own, nothing is recorded.
+        raise gl.vm.UserError(f"{ERR_EXPECTED} filing {accession} is a joint filing by {len(f['owners'])} "
+                              "reporting owners; its sale lines cannot be attributed to this insider")
 
     lines = [dict(s) for s in f["sales"] if start <= s["date"] <= end]
     ask_plan = plan_ok and f["box"]
