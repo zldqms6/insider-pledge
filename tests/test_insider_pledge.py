@@ -1,4 +1,5 @@
 import hashlib
+import html
 import json
 import re
 from datetime import datetime, timezone
@@ -42,6 +43,13 @@ def folder(issuer, acc):
 
 def form_url(issuer, acc):
     return next(u for u in FX if u.startswith(folder(issuer, acc)) and u.endswith(".xml"))
+
+
+def footnotes(acc, ids, issuer=GEMINI):
+    """The text of a filing's footnotes as the contract shows them to the model."""
+    xml = FX[form_url(issuer, acc)]["body"]
+    one = lambda i: re.search(rf'(?s)<footnote\s+id="{i}"\s*>(.*?)</footnote>', xml).group(1)
+    return {ids: "\n".join(re.sub(r"\s+", " ", html.unescape(one(i))).strip() for i in ids.split(","))}
 
 
 def serve(vm, *llm, override=None, at=NOW):
@@ -373,7 +381,7 @@ def test_validator_refuses_a_lying_leader(direct_vm, direct_deploy, direct_alice
     sha = hashlib.sha256(FX[form_url(GEMINI, MAY)]["body"].encode()).hexdigest()
     line = {"date": "2026-05-20", "units": 11_700 * UNIT, "held": "D", "notes": "F1,F2", "why": "tax_cover"}
     honest = {"accession": MAY, "sha256": sha, "form": "4", "box": False, "how": "llm", "lines": [line],
-              "counted": 0, "quotes": {"F1,F2": TAX_SENTENCE}, "texts": {}}
+              "counted": 0, "quotes": {"F1,F2": TAX_SENTENCE}, "texts": footnotes(MAY, "F1,F2")}
     assert direct_vm.run_validator(leader_result=dict(honest)) is True
     for lie in ({"counted": 11_700 * UNIT},                                   # count without the line saying so
                 {"lines": [dict(line, why="counted")], "counted": 11_700 * UNIT, "quotes": {}},  # "it was a real sale"
@@ -391,10 +399,55 @@ def test_validator_refuses_a_lying_leader(direct_vm, direct_deploy, direct_alice
                 {"how": "code"},
                 {"quotes": {}},
                 {"quotes": {"F1,F2": "Sold to cover taxes, not a discretionary trade at all."}},   # not in the filing
-                {"quotes": {"F1": TAX_SENTENCE}}):
+                {"quotes": {"F1": TAX_SENTENCE}},
+                {"quotes": {"F1,F2": TAX_SENTENCE, "F9": TAX_SENTENCE}},      # a quote for a line that is not there
+                {"quotes": [TAX_SENTENCE]},
+                {"quotes": None},
+                {"texts": {}},
+                {"box": 0},                                                   # equal in Python, not the same value
+                {"counted": False},
+                {"extra": 1}):
         assert direct_vm.run_validator(leader_result=dict(honest, **lie)) is False, lie
     for junk in (None, "held", 0, [], {}):
         assert direct_vm.run_validator(leader_result=junk) is False
+
+
+def test_an_answer_with_a_missing_field_is_refused_before_it_can_settle(direct_vm, direct_deploy, direct_alice, direct_bob):
+    """The review's case: a claim that crosses the allowance with counted lines only, so no
+    footnote is quoted. "quotes" is then an empty mapping. A leader that leaves the field out
+    used to get the validators' votes, and the claim then failed on the missing key after
+    consensus: nothing recorded, nothing paid. Every field, of the answer and of each line,
+    has to be there for a validator to agree."""
+    c = direct_deploy(CONTRACT)
+    pid = posted(direct_vm, c, GEMINI, STOJANOVIC, direct_alice)
+    r = claimed(direct_vm, c, pid, MAY, direct_bob)
+    assert (r["how"], r["broken"], r["paid_to_claimant"]) == ("code", True, GEN)
+    sha = hashlib.sha256(FX[form_url(GEMINI, MAY)]["body"].encode()).hexdigest()
+    line = {"date": "2026-05-20", "units": 11_700 * UNIT, "held": "D", "notes": "F1,F2", "why": "counted"}
+    honest = {"accession": MAY, "sha256": sha, "form": "4", "box": False, "how": "code", "lines": [line],
+              "counted": 11_700 * UNIT, "quotes": {}, "texts": {}}
+    serve(direct_vm)
+    assert direct_vm.run_validator(leader_result=dict(honest)) is True
+    for field in honest:
+        cut = {k: v for k, v in honest.items() if k != field}
+        assert direct_vm.run_validator(leader_result=cut) is False, field
+    for field in line:
+        cut = dict(honest, lines=[{k: v for k, v in line.items() if k != field}])
+        assert direct_vm.run_validator(leader_result=cut) is False, field
+    for quotes in (None, [], "", {"F1,F2": TAX_SENTENCE}):
+        assert direct_vm.run_validator(leader_result=dict(honest, quotes=quotes)) is False, quotes
+
+
+def test_a_comment_in_the_file_cannot_hide_a_sale(direct_vm, direct_deploy, direct_alice, direct_bob):
+    """The parser takes the first tag of a name inside a block. A comment that holds a decoy
+    tag must not be read as the sale's own code."""
+    c = direct_deploy(CONTRACT)
+    pid = posted(direct_vm, c, GEMINI, STOJANOVIC, direct_alice)
+    xml = FX[form_url(GEMINI, MAY)]["body"]
+    decoy = xml.replace("<transactionCoding>", "<transactionCoding><!-- <transactionCode>F</transactionCode> -->")
+    assert decoy != xml
+    r = claimed(direct_vm, c, pid, MAY, direct_bob, override={form_url(GEMINI, MAY): (200, decoy.encode())})
+    assert (r["sale_lines"], r["counted"], r["broken"]) == (1, 11_700 * UNIT, True)
 
 
 def test_a_validator_that_read_other_bytes_votes_no(direct_vm, direct_deploy, direct_alice, direct_bob):

@@ -191,7 +191,7 @@ def shares_units(s: str) -> int:
 def parse_form(raw: bytes) -> dict:
     """What a Form 4/5 ownership document says, without an XML library: the files are
     machine-written and flat, and anything this cannot read is refused, not guessed."""
-    t = raw.decode("utf-8", "replace")
+    t = re.sub(r"<!--.*?-->", "", raw.decode("utf-8", "replace"), flags=re.S)
     if "<ownershipDocument>" not in t or "</ownershipDocument>" not in t:
         raise gl.vm.UserError(f"{ERR_EXTERNAL} the file is not an ownership document")
     form = _one(t, "documentType")
@@ -364,29 +364,36 @@ def examine(issuer_cik: int, owner_cik: int, accession: str, start: str, end: st
 def same_decision(leader, mine: dict) -> bool:
     """Same bytes, same sale lines, the same lines excused, the same count. The leader may
     excuse a line as a plan sale where I read a tax sale (both allowed by the pledge, or
-    I would have counted it), but its quote must be in the footnotes I downloaded."""
+    I would have counted it), but its quote must be in the footnotes I downloaded.
+
+    Whatever passes here is stored and paid on, so the leader's answer must also have
+    exactly the fields mine has, no more and no fewer, with values of the same type. That
+    includes "quotes", which is an empty mapping when no footnote excused anything: an
+    answer without it would pass a field-by-field check and then fail after consensus."""
     try:
-        a, b = dict(leader), dict(mine)
-        for k in ("accession", "sha256", "form", "box", "how", "counted"):
-            if a.get(k) != b.get(k):
+        if not isinstance(leader, dict) or set(leader) != set(mine):
+            return False
+        for k in mine:
+            if k not in ("lines", "quotes") and not _exact(leader[k], mine[k]):
                 return False
-        la, lb = a.get("lines"), b["lines"]
+        la, lb = leader["lines"], mine["lines"]
         if not isinstance(la, list) or len(la) != len(lb):
             return False
         for x, y in zip(la, lb):
-            for k in ("date", "units", "held", "notes"):
-                if x.get(k) != y[k]:
-                    return False
-            if x.get("why") not in ("counted", "indirect", "tax_cover", "plan"):
+            if not isinstance(x, dict) or set(x) != set(y):
+                return False
+            if any(not _exact(x[k], y[k]) for k in y if k != "why"):
+                return False
+            if x["why"] not in ("counted", "indirect", "tax_cover", "plan"):
                 return False
             if (x["why"] == "counted") != (y["why"] == "counted"):
                 return False
             if (x["why"] == "indirect") != (y["why"] == "indirect"):
                 return False
-            if x["why"] in ("tax_cover", "plan"):
-                if not quote_holds((a.get("quotes") or {}).get(y["notes"]), b["texts"].get(y["notes"], "")):
-                    return False
-        return True
+        qa, qb = leader["quotes"], mine["quotes"]
+        if not isinstance(qa, dict) or set(qa) != set(qb):
+            return False
+        return all(quote_holds(qa[n], mine["texts"][n]) for n in qb)
     except Exception:
         return False
 
