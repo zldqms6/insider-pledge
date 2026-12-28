@@ -15,6 +15,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Fetch glcheck
-        run: curl -fsSL https://raw.githubusercontent.com/zldqms6/glcheck/main/glcheck.py -o glcheck.py
+        run: curl -fsSL --retry 5 --retry-all-errors https://raw.githubusercontent.com/zldqms6/glcheck/main/glcheck.py -o glcheck.py
       - name: Check every deployment
         run: python glcheck.py manifest deployments.json
