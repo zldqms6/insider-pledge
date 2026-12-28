@@ -4,7 +4,15 @@
 
 Code settles everything the form states as a field: issuer, insider, form type, trade date, transaction code, direct or indirect ownership, the Rule 10b5-1 box, share counts. A model is asked one narrow thing, and only when the pledge has an exception that needs it: do the footnotes attached to this sale say it was a tax sell-to-cover, or a plan sale? It has to quote the footnote, and code checks the quote is there.
 
-**Contract (Studionet):** [`0x68A5542a45Fa91Fb80Eabc1614b07A15F4f970bF`](https://explorer-studio.genlayer.com/address/0x68A5542a45Fa91Fb80Eabc1614b07A15F4f970bF) · source sha256 `02da068c1a0d2cf7cf07ded797dfd7d4761b72f28ae3e2fc16793abd21996723`, checked against the deployed code with [glcheck](https://github.com/zldqms6/glcheck)
+**Contract (Studionet):** [`0xc0509AC8dFd10bEdACb9Eb433cB85793F60E32ae`](https://explorer-studio.genlayer.com/address/0xc0509AC8dFd10bEdACb9Eb433cB85793F60E32ae) · source sha256 `f27b830dfb6a3e4b569dbbcccfbb7ac5b803fa5f3d4485125bee6dae406deae0`, checked against the deployed code with [glcheck](https://github.com/zldqms6/glcheck)
+
+## Second fix after review (28 December 2026)
+
+The second version (`0x68A5542a45Fa91Fb80Eabc1614b07A15F4f970bF`) was rejected for a gap in what validators check. When a claim crosses the allowance with counted lines only, no footnote is quoted and `quotes` is an empty mapping. The validator compared fields one by one and never asked whether `quotes` was there at all, so a leader that left it out got the votes, and the claim then failed on the missing key after consensus: nothing recorded, nothing paid.
+
+`same_decision` now requires the leader's answer to have **exactly the fields the validator's own answer has**, for the answer as a whole and for every sale line, with values of the same type (`0` is not `false`). `quotes` has to be a mapping with one entry per excused footnote group: empty when nothing was excused by a footnote, and never with extra entries. One test removes every field in turn from an honest answer and checks that validators refuse each one. The same check was missing in my two other contracts that store a leader's answer, and is fixed there too.
+
+While re-reading the parser I closed one more gap: it takes the first tag of a given name inside a block, so an XML comment holding a decoy `<transactionCode>` could have hidden a sale. Comments are now removed before anything is read (one test).
 
 ## Fix after review (17 December 2026)
 
@@ -65,7 +73,7 @@ The plan exception needs both things: the ticked box, which is a field, and a fo
 | "this footnote says tax sell-to-cover / plan sale" | model, each validator asking its own |
 | shares counted against the pledge | code, from the lines the model did not excuse |
 
-A validator runs the whole examination itself and agrees only if the SHA-256 is identical, the sale lines are identical, the same lines are excused, the counted share total is the same number, and each sentence the leader quoted is in the footnotes the validator downloaded for that line. A leader that excused a line as a plan sale where the validator read a tax sale is fine when the pledge excuses both, because otherwise the validator would have counted it and the totals would differ. A validator that could not reach sec.gov does not agree with a leader that could. Errors are compared by kind: `[EXPECTED]` and `[EXTERNAL]` must be the same message, `[TRANSIENT]` (sec.gov refused or was down) must be transient on the validator too.
+A validator runs the whole examination itself and agrees only if the leader's answer has exactly the same fields as its own, the SHA-256 is identical, the sale lines are identical, the same lines are excused, the counted share total is the same number, and each sentence the leader quoted is in the footnotes the validator downloaded for that line. A leader that excused a line as a plan sale where the validator read a tax sale is fine when the pledge excuses both, because otherwise the validator would have counted it and the totals would differ. A validator that could not reach sec.gov does not agree with a leader that could. Errors are compared by kind: `[EXPECTED]` and `[EXTERNAL]` must be the same message, `[TRANSIENT]` (sec.gov refused or was down) must be transient on the validator too.
 
 A filing does not change after the SEC accepts it, so a validator running a minute later reads the same bytes. Corrections come as a new filing (Form 4/A) under a new accession number.
 
@@ -73,29 +81,29 @@ sec.gov refuses clients that do not say who they are. The contract sends `Inside
 
 ## Live run on Studionet
 
-`node scripts/live_demo.mjs 0x68A5542a45Fa91Fb80Eabc1614b07A15F4f970bF`, 17 December 2026 (rerun on the fixed contract; the first run on 7 December gave the same results), real filings on sec.gov. **The pledges are made up**: nobody at Gemini or Circle posted them, and these filings report ordinary, lawful, disclosed sales. Each pledge was posted today over trade dates 2026-03-01 to 2027-03-31 with a 1 GEN bond, so real filings from this year fall inside it. All 17 transactions reached consensus on the first attempt; every one is in `demo_result.json`.
+`node scripts/live_demo.mjs 0xc0509AC8dFd10bEdACb9Eb433cB85793F60E32ae`, 28 December 2026 (rerun on the fixed contract; the runs on 7 and 17 December gave the same results), real filings on sec.gov. **The pledges are made up**: nobody at Gemini or Circle posted them, and these filings report ordinary, lawful, disclosed sales. Each pledge was posted today over trade dates 2026-03-01 to 2027-03-31 with a 1 GEN bond, so real filings from this year fall inside it. All 17 transactions reached consensus on the first attempt; every one is in `demo_result.json`.
 
 | # | pledge | call | result | decided by | votes |
 |---|---|---|---|---|---|
-| – | issuer = a person's CIK | `post` | refused: `[EXPECTED] Ostling Danita K has no insider reports filed about it` | code | 3 agree, 2 idle |
-| 0 | Gemini officer, tax sell-to-cover excused | `post` | active, *Gemini Space Station, Inc. (GEMI)* / *Stojanovic Danijela* | code | 3 agree |
+| – | issuer = a person's CIK | `post` | refused: `[EXPECTED] Ostling Danita K has no insider reports filed about it` | code | 3 agree |
+| 0 | Gemini officer, tax sell-to-cover excused | `post` | active, *Gemini Space Station, Inc. (GEMI)* / *Stojanovic Danijela* | code | 4 agree |
 | 0 | | `claim(0002112883-26-000008)` 11,700 sh on 2026-05-20, box empty | **excused, holds.** Quote: *"Represents shares of Class A common stock sold solely to cover tax withholding obligations in connection with the vesting and settlement of restricted stock units."* | model (footnote) | 3 agree |
 | 0 | | `claim(0002112883-26-000016)` 10,241 sh on 2026-11-20, box ticked | **excused, holds.** Quote: the same sentence as it reads in that filing ("…of RSUs.") | model (footnote) | 3 agree |
 | 1 | same officer, no exceptions | `post` | active | code | 3 agree |
-| 1 | | `claim(0002112883-26-000008)` | **11,700 counted → broken**, 1 GEN to the claimant. No model asked | code | 3 agree |
+| 1 | | `claim(0002112883-26-000008)` | **11,700 counted → broken**, 1 GEN to the claimant. No model asked | code | 4 agree |
 | 2 | Circle director, all three exceptions on | `post` | active, *Circle Internet Group, Inc. (CRCL)* / *Ostling Danita K* | code | 3 agree |
 | 2 | | `claim(0001876042-26-000251)` 20,000 sh on 2026-08-06 | **20,000 counted → broken.** The footnotes only give a price range and holdings; the model found neither reason | model (footnote) | 3 agree |
-| 3 | Circle officer, plan sales excused | `post` | active | code | 3 agree |
+| 3 | Circle officer, plan sales excused | `post` | active | code | 4 agree |
 | 3 | | `claim(0001874409-26-000001)` 5,003 + 2,479 sh on 2026-12-01/02, box ticked | **excused, holds.** Quote for both lines: *"The reported sale was made pursuant to a 10b5-1 trading plan."* | model (footnote) | 3 agree |
 | 3 | | `claim(0001876042-26-000251)` (the director's filing) | refused: `[EXPECTED] filing 0001876042-26-000251 was not filed by this insider` | code | 3 agree |
 | 3 | | `claim(0001876042-26-000999)` | refused: `[EXPECTED] the SEC has no filing 0001876042-26-000999 about this issuer` | code | 3 agree |
 | 4 | Circle CEO, trusts excused, 60,000 shares allowed | `post` | active | code | 3 agree |
-| 4 | | `claim(0001876042-26-000312)` 30 lines on 2026-11-05 | 56,205 counted (his own), 3,032 excused (trusts). 56,205 of 60,000: **holds** | code | 3 agree |
-| 4 | | `claim(0001876042-26-000288)` 20 lines on 2026-10-05 | 56,200 counted, 6,064 excused. 112,405 of 60,000: **broken**, 1 GEN to the claimant | code | 3 agree |
+| 4 | | `claim(0001876042-26-000312)` 30 lines on 2026-11-05 | 56,205 counted (his own), 3,032 excused (trusts). 56,205 of 60,000: **holds** | code | 4 agree |
+| 4 | | `claim(0001876042-26-000288)` 20 lines on 2026-10-05 | 56,200 counted, 6,064 excused. 112,405 of 60,000: **broken**, 1 GEN to the claimant | code | 4 agree |
 | 5 | Gemini director, indirect holdings excused | `post` | active | code | 3 agree |
 | 5 | | `claim(0001213900-26-027675)` 39,708 sh on 2026-03-11, a venture fund's | **excused, holds.** No model asked | code | 3 agree |
 
-Transactions: refused post `0x65310866…`; pledge 0 `0xec5decff…` / `0x4a9deb49…` / `0x8112101e…`; pledge 1 `0xd2ef6f0c…` / `0x01a968fb…`; pledge 2 `0x0605c520…` / `0x01b2e677…`; pledge 3 `0xea925497…` / `0x4a7d834b…` / `0xbaf05c65…` / `0xdc36656e…`; pledge 4 `0x460a6831…` / `0xc85d5b5d…` / `0xa9cbc1fb…`; pledge 5 `0xba238ce8…` / `0xeb3eb902…` (full hashes in `demo_result.json`). Every round had five validators, three voting and two idle (not selected for that round).
+Transactions: refused post `0xca86763a…`; pledge 0 `0x29929f73…` / `0x53a2348d…` / `0x9b2d7561…`; pledge 1 `0xf1c42f13…` / `0xc29a3328…`; pledge 2 `0x382769ad…` / `0x95d82c96…`; pledge 3 `0xe55b59fa…` / `0x918433e9…` / `0xcd25e491…` / `0x1f206866…`; pledge 4 `0x7893273c…` / `0x2881ee9e…` / `0xafad2230…`; pledge 5 `0x7c027b9b…` / `0xed7f8977…` (full hashes in `demo_result.json`). Every round had five validators; the ones not counted in the table were idle (not needed for the majority).
 
 Pledges 0 and 1 are the point of the contract in two rows: the same filing, the same 11,700 shares, holds under one pledge and breaks the other, and the only thing a model did was read one footnote. The model was asked four times in this run (rows with "model") and read the footnotes the way a person would each time. That is four cases, all with clearly worded footnotes; I have not seen it on an ambiguous one.
 
@@ -120,7 +128,7 @@ py -3.12 -m venv .venv && .venv/Scripts/pip install -r requirements-test.txt
 .venv/Scripts/python -X utf8 -m pytest -q tests
 ```
 
-23 tests in gltest direct mode, no network. The filer records and Form 4 files are real sec.gov answers saved with `scripts/capture_fixture.py`. They cover: posting (names from the SEC, a person as issuer, a company as insider, an unknown CIK, bad arguments); code-only decisions (a no-exception pledge breaking without any model, a fund's sale excused or counted by the ownership field, the plan exception refused when the box is empty, sales outside the window, the allowance used up exactly and then exceeded, a 30-line filing split by ownership); filings that are someone else's, missing, an amendment or about another issuer (the last two are the real form with one field changed, marked synthetic); the model path (sell-to-cover excused with its quote, a sale with no stated reason counted, plan sales excused only under a pledge that allows them); validators (a model that reads the footnote differently votes no, plan-or-tax is one vote when both are excused, 17 ways a leader can lie about the lines, the count, the bytes or the quote, a validator that read a different file); malformed model answers including a real footnote quoted for the wrong line; sec.gov refusing or failing; joint filings refused whatever the pledge excuses, including the co-filer's direct sale from review (synthetic: the real fund form with a second owner added); fractional shares; and the claim period closing at the second release opens.
+25 tests in gltest direct mode, no network. The filer records and Form 4 files are real sec.gov answers saved with `scripts/capture_fixture.py`. They cover: posting (names from the SEC, a person as issuer, a company as insider, an unknown CIK, bad arguments); code-only decisions (a no-exception pledge breaking without any model, a fund's sale excused or counted by the ownership field, the plan exception refused when the box is empty, sales outside the window, the allowance used up exactly and then exceeded, a 30-line filing split by ownership); filings that are someone else's, missing, an amendment or about another issuer (the last two are the real form with one field changed, marked synthetic); the model path (sell-to-cover excused with its quote, a sale with no stated reason counted, plan sales excused only under a pledge that allows them); validators (a model that reads the footnote differently votes no, plan-or-tax is one vote when both are excused, 24 ways a leader can lie about the lines, the count, the bytes or the quote, an answer with any one field missing, a validator that read a different file); malformed model answers including a real footnote quoted for the wrong line; sec.gov refusing or failing; joint filings refused whatever the pledge excuses, including the co-filer's direct sale from review (synthetic: the real fund form with a second owner added); a decoy tag inside a comment; fractional shares; and the claim period closing at the second release opens.
 
 ## Limits
 
@@ -140,7 +148,7 @@ py -3.12 -m venv .venv && .venv/Scripts/pip install -r requirements-test.txt
 
 ```
 contracts/insider_pledge.py     the contract
-tests/test_insider_pledge.py    23 direct-mode tests
+tests/test_insider_pledge.py    25 direct-mode tests
 tests/fixtures/edgar.json       real sec.gov answers: 7 filer records, 9 Form 4 folders and files
 scripts/capture_fixture.py      re-captures the fixtures
 scripts/deploy.mjs              deploy with a local key and a fee preset

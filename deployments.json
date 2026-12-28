@@ -3,7 +3,7 @@
   "deployments": [
     {
       "name": "InsiderPledge",
-      "address": "0x68A5542a45Fa91Fb80Eabc1614b07A15F4f970bF",
+      "address": "0xc0509AC8dFd10bEdACb9Eb433cB85793F60E32ae",
       "source": "contracts/insider_pledge.py"
     }
   ]
